@@ -1,0 +1,102 @@
+# Deep Learning Based Arabic Audio Understanding and Retrieval System
+# Core ML (compatible with newer Python versions)
+torch>=2.0.0
+torchaudio>=2.0.0
+transformers>=4.36.0
+sentence-transformers>=2.2.0,<5  # <5 to avoid torchcodec dep (multimodal; needs FFmpeg DLLs on Windows)
+datasets==2.16.0
+huggingface-hub>=0.19.0
+accelerate>=0.25.0
+peft>=0.7.0
+dill>=0.3.0,<0.3.8
+
+# Tokenization
+sentencepiece>=0.1.99
+tiktoken>=0.7.0
+protobuf>=5.0.0
+
+# Audio Processing
+librosa>=0.10.0
+soundfile>=0.12.0
+scipy>=1.11.0  # For scipy.spatial.distance and other diarization utilities
+speechbrain>=0.5.16  # For speaker diarization with ECAPA-TDNN embeddings
+pyannote.audio>=3.0  # Production diarization (requires HF_TOKEN)
+
+# Search & Evaluation
+faiss-cpu>=1.7.4
+evaluate>=0.4.0
+jiwer>=3.0.0
+rouge-score>=0.1.0
+rank-bm25>=0.2.2
+# bertopic>=0.15.0  # Requires C++ build tools on Windows - install manually if needed
+# hdbscan>=0.8.28  # Requires C++ build tools on Windows - install manually if needed
+
+# Arabic NLP
+pyarabic>=0.6.0
+
+# OmniASR (Meta AI)
+# NOTE: fairseq2 only supports Linux/macOS. Uncomment on a Linux machine/Colab.
+# omnilingual-asr>=0.1.0
+# fairseq2>=0.3.0
+
+# Demo & UI
+gradio>=4.0.0
+
+# API
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+python-multipart>=0.0.6
+slowapi>=0.1.9
+websockets>=12.0
+
+# Async Job Queue
+celery>=5.3.0
+redis>=5.0.0
+
+# Database (Persistent Metadata Store)
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0  # Postgres driver
+
+# Object Storage
+boto3>=1.34.0  # S3 / GCS (S3-compatible) storage backend
+
+# Auth
+python-jose[cryptography]>=3.3.0  # JWT encoding/decoding
+passlib[bcrypt]>=1.7.4  # Password hashing
+
+# General (compatible versions)
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+tqdm>=4.65.0
+python-dotenv>=1.0.0
+neo4j>=5.0.0
+
+# Validation & Health Checks
+huggingface-hub>=0.19.0
+
+# Audio Download (YouTube, Anghami, Apple Music, etc.)
+yt-dlp>=2023.12.0
+
+# ASR Improvements
+faster-whisper>=1.0.0  # CTranslate2 backend for Whisper (2-4x faster)
+deepmultilingualpunctuation>=1.0.0  # Punctuation restoration for ASR output
+
+# Arabic NLP (metric improvements)
+pyarabic>=0.6.0  # Arabic tokenization for ROUGE (handles clitics)
+
+# Evaluation metrics
+bert-score>=0.3.13  # BERTScore for abstractive summarization evaluation
+
+# B1: Acoustic preprocessing
+pyloudnorm>=0.1.0  # EBU R128 loudness normalization (RMSNormalizer)
+# DeepFilterNet is optional — install separately if denoising is needed
+# demucs is optional — GPU-only denoising backend
+
+# B3: Forced alignment (replaces broken Wav2Vec2 character-matching aligner)
+stable-ts>=2.0.0  # stable-whisper: refines Whisper timestamps via cross-attention re-alignment
+
+# B4: Evaluation rigor
+audiomentations>=0.30.0  # SNR-bucket WER evaluation (noise injection)
+pyannote.metrics>=3.2,<5  # DER evaluation for diarization (real metric, not placeholder)
+# nemo_text_processing is optional — best-quality Arabic ITN
